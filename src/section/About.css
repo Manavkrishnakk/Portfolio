@@ -1,0 +1,132 @@
+
+.section-padding {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 0;
+}
+
+.about-heading {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.section-subtitle {
+  color: #a78bfa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.about-heading h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 45px;
+  font-weight: 700;
+}
+
+.about-heading h2 span {
+  color: #a78bfa;
+}
+
+.about-container {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.about-content h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 30px;
+  line-height: 1.4;
+  margin-bottom: 25px;
+}
+
+.about-content h3 span {
+  color: #a78bfa;
+}
+
+.about-content p {
+  color: #92929e;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.about-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+
+  transition: 0.3s ease;
+}
+
+.about-card:hover {
+  transform: translateX(8px);
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.07);
+}
+
+.about-icon {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #a78bfa;
+  background: rgba(139, 92, 246, 0.13);
+  border-radius: 12px;
+}
+
+.about-card h4 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.about-card p {
+  color: #92929e;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-content h3 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 500px) {
+  .section-padding {
+    padding: 70px 0;
+  }
+
+  .about-heading h2 {
+    font-size: 36px;
+  }
+
+  .about-card {
+    padding: 18px;
+  }
+}
