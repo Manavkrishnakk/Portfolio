@@ -17,7 +17,7 @@ function Navbar() {
     }
     return (
         <nav className='navbar'>
-            <a href="#home" className="nav-logo" onClick={closeMenu}>MANAV KRISHNA<span>.</span>
+            <a href="#home" className="nav-logo" onClick={closeMenu}>MANAV KRISHNA<span> .</span>
             </a>
             <div className={`nav-links ${menuOpen?'open':''}`}>
                 {navlink.map((link) => (
