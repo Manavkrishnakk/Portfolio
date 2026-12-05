@@ -42,7 +42,7 @@ function Footer() {
             <div className="footer-social-icons">
 
               <a
-                href="https://github.com/"
+                href="https://github.com/Manavkrishnakk"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
@@ -60,7 +60,7 @@ function Footer() {
               </a>
 
               <a
-                href="mailto:your-email@example.com"
+                href="mailto:manavkrishnakk25@gmail.com"
                 aria-label="Email"
               >
                 <Mail />

@@ -86,7 +86,7 @@ function Contact() {
                     </div>
 
                     <div className="contact-socials">
-                        <a href="https://github.com/" target="_blank" rel="noreferrer">
+                        <a href="https://github.com/Manavkrishnakk" target="_blank" rel="noreferrer">
                             <SiGithub />
                         </a>
 
