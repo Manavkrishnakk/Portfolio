@@ -52,7 +52,7 @@ function Projects() {
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
+        transition={{ duration: 0.8 }}
       >
         <p className="section-subtitle">MY RECENT WORK</p>
         <h2>Featured <span>Projects</span></h2>
