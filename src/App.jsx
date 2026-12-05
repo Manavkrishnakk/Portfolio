@@ -4,6 +4,7 @@ import About from './section/About'
 import Skills from './section/Skills'
 import Projects from './section/Projects'
 import Contact from './section/Contact'
+import Footer from './section/Footer'
 import './App.css'
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
         <Skills/>
         <Projects/>
         <Contact/>
+        <Footer/>
       </main>
     </>
   )
