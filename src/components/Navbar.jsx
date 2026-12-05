@@ -12,14 +12,15 @@ function Navbar() {
         { name: 'Contact', href: '#contact' }
     ]
 
-    function closeMenu(){
+    function closeMenu() {
         setMenuOpen(false)
     }
     return (
         <nav className='navbar'>
-            <a href="#home" className="nav-logo" onClick={closeMenu}>MANAV KRISHNA<span> .</span>
+            <a href="#home" className="nav-logo">
+                Manav <span>Krishna</span><b>.</b>
             </a>
-            <div className={`nav-links ${menuOpen?'open':''}`}>
+            <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
                 {navlink.map((link) => (
                     <a
                         key={link.name}
