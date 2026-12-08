@@ -11,7 +11,16 @@ function Contact() {
     const [loading, setLoading] = useState(false)
     const [status, setStatus] = useState('')
 
-    async function handleChange(e) {
+    function handleChange(e) {
+    const { name, value } = e.target
+
+    setFormData((prev) => ({
+        ...prev,
+        [name]: value
+    }))
+}
+
+    async function handleSubmit(e) {
         e.preventDefault()
 
         setLoading(true)
@@ -118,7 +127,7 @@ function Contact() {
 
                 <motion.form
                     className="contact-form"
-                    onSubmit={handleChange}
+                    onSubmit={handleSubmit}
                     initial={{ opacity: 0, x: 40 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
