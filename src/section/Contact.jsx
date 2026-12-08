@@ -6,7 +6,7 @@ import { FaLinkedin } from 'react-icons/fa'
 import './Contact.css'
 function Contact() {
 
-    const [formData, setFormData] = useState({ name: '', email: '', meesage: '' })
+    const [formData, setFormData] = useState({ name: '', email: '', message: '' })
 
     function handleChange(e) {
         const { name, value } = e.target
