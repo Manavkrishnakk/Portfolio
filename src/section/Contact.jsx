@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import emailjs from '@emailjs/browser'
 import { motion } from 'framer-motion'
 import { Mail, Send, MapPin } from 'lucide-react'
 import { SiGithub } from '@icons-pack/react-simple-icons'
@@ -7,30 +8,48 @@ import './Contact.css'
 function Contact() {
 
     const [formData, setFormData] = useState({ name: '', email: '', message: '' })
+    const [loading, setLoading] = useState(false)
+    const [status, setStatus] = useState('')
 
-    function handleChange(e) {
-        const { name, value } = e.target
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value
-        }))
-    }
-
-    function handleSubmit(e) {
+    async function handleChange(e) {
         e.preventDefault()
 
-        const subject = encodeURIComponent(
-            `Portfolio enquiry from ${formData.name}`
-        )
+        setLoading(true)
+        setStatus('')
 
-        const body = encodeURIComponent(
-            `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-        )
+        try {
+            const response = await emailjs.send(
+                import.meta.env.VITE_EMAILJS_SERVICE_ID,
+                import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+                {
+                    from_name: formData.name,
+                    from_email: formData.email,
+                    message: formData.message
+                },
+                {
+                    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+                }
+            )
 
-        window.location.href =
-            `mailto:manavkrishnakk25@gmail.com?subject=${subject}&body=${body}`
+            console.log('Email sent:', response.status)
+
+            setStatus('Message sent successfully!')
+
+            setFormData({
+                name: '',
+                email: '',
+                message: ''
+            })
+
+        } catch (error) {
+            console.error('Email sending failed:', error)
+
+            setStatus('Failed to send message. Please try again.')
+
+        } finally {
+            setLoading(false)
+        }
     }
-
     return (
 
         <section className="contact section-padding" id="contact">
@@ -99,7 +118,7 @@ function Contact() {
 
                 <motion.form
                     className="contact-form"
-                    onSubmit={handleSubmit}
+                    onSubmit={handleChange}
                     initial={{ opacity: 0, x: 40 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -145,10 +164,19 @@ function Contact() {
                         />
                     </div>
 
-                    <button type="submit" className="contact-submit">
-                        Send Message
+                    <button
+                        type="submit"
+                        className="contact-submit"
+                        disabled={loading}
+                    >
+                        {loading ? 'Sending...' : 'Send Message'}
                         <Send size={17} />
                     </button>
+                    {status && (
+                        <p className="form-status">
+                            {status}
+                        </p>
+                    )}
 
                 </motion.form>
             </div>
